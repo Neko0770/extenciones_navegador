@@ -1,6 +1,6 @@
 # AGENTS.md — Extensiones para navegadores
 
-Monorepo de extensiones Manifest V3 para navegadores Chromium; cada carpeta es una extensión que se carga descomprimida.
+Monorepo de extensiones Manifest V3 para navegadores Chromium; cada carpeta de `extensions/` es una extensión que se carga descomprimida.
 
 ## Stack
 - JavaScript sin compilación, HTML y CSS. Sin frameworks ni librerías.
@@ -8,10 +8,11 @@ Monorepo de extensiones Manifest V3 para navegadores Chromium; cada carpeta es u
 - Comandos: `npm test` y `npm run check`.
 
 ## Estructura
-- `<extensión>/manifest.json`, `README.md`, `icons/` (`icon.png` de 512 px como origen + PNG 16/32/48/128). Los iconos los aprueba Angel.
+- `extensions/<extensión>/manifest.json`, `README.md`, `icons/` (`icon.png` de 512 px como origen + PNG 16/32/48/128). Los iconos los aprueba Angel.
 - Lógica pura en archivos aparte (`logic.js`, `routing.js`, `policy.js`, `tasks.js`): sin DOM ni `chrome.*`, con tests en `tests/`.
 - Los content scripts son scripts clásicos que dejan su API en `globalThis.__<nombre>`; las páginas de la extensión (popup, opciones) pueden usar módulos ES.
 - Una extensión no puede importar archivos de otra carpeta: cada una es autocontenida.
+- Los `README.md` (el de la raíz y el de cada extensión) se escriben en **inglés**. Los textos que ve el usuario en las extensiones siguen en español.
 
 ## Rendimiento (prioridad)
 - Si algo se puede hacer con CSS, se hace con CSS (`run_at: document_start`).

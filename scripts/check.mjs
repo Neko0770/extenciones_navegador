@@ -6,6 +6,7 @@ import { dirname, extname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const EXTENSIONS_DIR = join(ROOT, 'extensions')
 const IGNORED_DIRS = new Set(['.git', 'node_modules', 'dist', '.superpowers'])
 const TEXT_EXTENSIONS = new Set(['.js', '.mjs', '.json', '.css', '.html', '.md', '.yml', '.yaml', '.txt', ''])
 const problems = []
@@ -23,18 +24,18 @@ function walk (dir) {
 }
 
 function expectFile (extension, file, from) {
-  if (!existsSync(join(ROOT, extension, file))) problems.push(`${extension}: falta ${file} (lo usa ${from})`)
+  if (!existsSync(join(EXTENSIONS_DIR, extension, file))) problems.push(`${extension}: falta ${file} (lo usa ${from})`)
 }
 
-// ---------- Extensiones ----------
-const extensions = readdirSync(ROOT, { withFileTypes: true })
-  .filter(entry => entry.isDirectory() && existsSync(join(ROOT, entry.name, 'manifest.json')))
+// ---------- Extensiones (una carpeta por extensión dentro de extensions/) ----------
+const extensions = readdirSync(EXTENSIONS_DIR, { withFileTypes: true })
+  .filter(entry => entry.isDirectory() && existsSync(join(EXTENSIONS_DIR, entry.name, 'manifest.json')))
   .map(entry => entry.name)
 
 for (const extension of extensions) {
   let manifest
   try {
-    manifest = JSON.parse(readFileSync(join(ROOT, extension, 'manifest.json'), 'utf8'))
+    manifest = JSON.parse(readFileSync(join(EXTENSIONS_DIR, extension, 'manifest.json'), 'utf8'))
   } catch (error) {
     problems.push(`${extension}: manifest.json no es JSON válido (${error.message})`)
     continue
@@ -43,7 +44,7 @@ for (const extension of extensions) {
   for (const key of ['name', 'version', 'description']) {
     if (!manifest[key]) problems.push(`${extension}: falta "${key}" en manifest.json`)
   }
-  if (!existsSync(join(ROOT, extension, 'README.md'))) problems.push(`${extension}: falta README.md`)
+  if (!existsSync(join(EXTENSIONS_DIR, extension, 'README.md'))) problems.push(`${extension}: falta README.md`)
 
   const referenced = []
   if (manifest.background?.service_worker) referenced.push([manifest.background.service_worker, 'background'])
@@ -55,7 +56,7 @@ for (const extension of extensions) {
   for (const page of [manifest.action?.default_popup, manifest.options_ui?.page, manifest.options_page]) {
     if (!page) continue
     referenced.push([page, 'manifest'])
-    const html = existsSync(join(ROOT, extension, page)) ? readFileSync(join(ROOT, extension, page), 'utf8') : ''
+    const html = existsSync(join(EXTENSIONS_DIR, extension, page)) ? readFileSync(join(EXTENSIONS_DIR, extension, page), 'utf8') : ''
     for (const match of html.matchAll(/(?:src|href)="([^"#:]+)"/g)) referenced.push([match[1], page])
   }
   for (const [file, from] of referenced) expectFile(extension, file, from)

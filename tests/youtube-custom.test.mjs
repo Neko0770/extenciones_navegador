@@ -2,7 +2,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { loadClassic } from './load-classic.mjs'
 
-const L = loadClassic('youtube-custom/logic.js', '__ytcLogic')
+const L = loadClassic('extensions/youtube-custom/logic.js', '__ytcLogic')
 
 // Las pistas reales de YouTube llevan los datos en una clave con nombre ofuscado
 const track = (id, name, extra = {}) => ({ id: `251;${id}`, Vb: { id, name, isDefault: false, isAutoDubbed: false, ...extra } })

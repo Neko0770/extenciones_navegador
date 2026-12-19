@@ -2,7 +2,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { loadClassic } from './load-classic.mjs'
 
-const { canRoute } = loadClassic('volume-boost/routing.js', '__volumeBoostRouting')
+const { canRoute } = loadClassic('extensions/volume-boost/routing.js', '__volumeBoostRouting')
 const page = 'https://www.youtube.com'
 
 describe('qué audio se puede amplificar', () => {

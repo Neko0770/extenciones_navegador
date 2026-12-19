@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { completeTask, formatTask, insertTask, parseOpenTasks, todayISO } from '../obsidian-quick-notes/tasks.js'
+import { completeTask, formatTask, insertTask, parseOpenTasks, todayISO } from '../extensions/obsidian-quick-notes/tasks.js'
 
 // Copia reducida de 00-Tareas.md
 const TAREAS = [

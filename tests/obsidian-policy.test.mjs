@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_POLICY, canAccess, noteFileName, normalizePath, parsePolicy } from '../obsidian-quick-notes/policy.js'
+import { DEFAULT_POLICY, canAccess, noteFileName, normalizePath, parsePolicy } from '../extensions/obsidian-quick-notes/policy.js'
 
 describe('rutas', () => {
   it('limpia barras y quita las de los extremos', () => {

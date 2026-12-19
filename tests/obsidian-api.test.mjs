@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { AccessDeniedError, createClient } from '../obsidian-quick-notes/api.js'
-import { DEFAULT_POLICY } from '../obsidian-quick-notes/policy.js'
+import { AccessDeniedError, createClient } from '../extensions/obsidian-quick-notes/api.js'
+import { DEFAULT_POLICY } from '../extensions/obsidian-quick-notes/policy.js'
 
 // fetch falso que guarda las peticiones y responde lo que se le diga
 function fakeFetch (responder) {

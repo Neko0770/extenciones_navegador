@@ -1,7 +1,7 @@
 {
   "name": "extensiones-navegadores",
   "private": true,
-  "description": "Extensiones ligeras para navegadores Chromium (Vivaldi, Chrome, Edge, Brave, Opera).",
+  "description": "Lightweight extensions for Chromium browsers (Vivaldi, Chrome, Edge, Brave, Opera).",
   "license": "MIT",
   "engines": {
     "node": ">=22"

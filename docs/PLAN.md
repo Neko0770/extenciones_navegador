@@ -31,7 +31,7 @@ funcionando en Vivaldi, con `.validar` y la CI en verde.
 |------|--------|----------|--------|------------------------|
 | F2-01 | Lógica pura: filtros, canales, pistas de audio y subtítulos | director | hecho | Tests de `tests/youtube-custom.test.mjs` en verde |
 | F2-02 | CSS: Shorts, menú lateral, sección «Tú» | director | hecho | Sin Shorts en Inicio ni en el menú; sin «Explorar», «Más de YouTube», «Historial de denuncias» ni pie del menú |
-| F2-03 | Mundo aislado: filtros de Inicio, «Tú» plegada, canales → Vídeos, modo oscuro, títulos originales | director | hecho | Comportamiento descrito en `youtube-custom/README.md` |
+| F2-03 | Mundo aislado: filtros de Inicio, «Tú» plegada, canales → Vídeos, modo oscuro, títulos originales | director | hecho | Comportamiento descrito en `extensions/youtube-custom/README.md` |
 | F2-04 | Mundo de la página: audio, subtítulos, título del vídeo y menús del reproductor | director | hecho | Inglés original / español según el vídeo; subtítulos en español |
 | F2-05 | Página de opciones | director | hecho | Cada opción se puede desactivar |
 | F2-99 | Prueba manual de la fase | Angel | pendiente | Probado en Vivaldi con vídeos en inglés, español y otro idioma |
@@ -58,3 +58,4 @@ funcionando en Vivaldi, con `.validar` y la CI en verde.
 - 2026-12-19: icono de Angel para Notas rápidas a Obsidian; los 4 iconos aprobados. Primer commit preparado (autor Angel, coautor Claude).
 - 2026-12-19: YouTube Custom quita también «Historial de denuncias» y el pie del menú; el desplegable de «Tú» pasa a ser un botón «Mostrar/Ocultar» visible junto al título.
 - 2026-12-19: No Sponsor 1.1.0 añade Startpage (el buscador de Angel). Ambient light: Angel vuelve a usar la original de la Chrome Web Store, así que la F4 queda aparcada.
+- 2026-12-19: las extensiones pasan a `extensions/<extensión>/` y los README se escriben en inglés (los textos de las extensiones siguen en español).
