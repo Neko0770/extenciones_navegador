@@ -1,0 +1,64 @@
+/* YouTube Custom — todo lo que se puede hacer solo con CSS se hace aquí (no gasta nada en JavaScript).
+   Cada regla se desactiva si su opción aparece en <html data-ytc-off="…">. */
+
+/* Shorts: entrada del menú lateral y del mini menú */
+html:not([data-ytc-off~="shorts"]) ytd-guide-entry-renderer:has(a#endpoint[title="Shorts"]),
+html:not([data-ytc-off~="shorts"]) ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+/* Shorts: estantes de la página de Inicio (en la búsqueda se quedan) */
+html:not([data-ytc-off~="shorts"]) ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html:not([data-ytc-off~="shorts"]) ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer,
+/* Menú lateral: secciones «Explorar» y «Más de YouTube» (se reconocen por sus enlaces, no por el idioma) */
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="/feed/storefront"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/gaming"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="https://music.youtube.com"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="https://www.youtubekids.com"]),
+/* Filtros de Inicio que no están en la lista (los marca content.js) */
+html:not([data-ytc-off~="chips"]) yt-chip-cloud-chip-renderer[data-ytc-hidden],
+/* Menús del reproductor: idiomas que no son inglés, español ni el original (los marca main.js) */
+html:not([data-ytc-off~="menus"]) .ytp-settings-menu .ytp-menuitem[data-ytc-hidden] {
+  display: none !important;
+}
+
+/* Al quitar entradas, la lista del menú del reproductor no estira las que quedan (main.js ajusta el resto) */
+html:not([data-ytc-off~="menus"]) .ytp-settings-menu[data-ytc-trimmed] .ytp-panel-menu {
+  height: auto !important;
+}
+
+/* Sección «Tú» plegada: se ve la cabecera y se abre con la flecha */
+html:not([data-ytc-off~="you"]) ytd-guide-collapsible-section-entry-renderer:has(#header a[href="/feed/you"]):not([data-ytc-open]) > #section-items-wrapper {
+  display: none !important;
+}
+
+html:not([data-ytc-off~="you"]) ytd-guide-collapsible-section-entry-renderer:has(#header a[href="/feed/you"]) > #header {
+  position: relative;
+}
+
+.ytc-you-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--yt-spec-text-secondary, #aaa);
+  font-size: 16px;
+  line-height: 28px;
+  cursor: pointer;
+  transform: translateY(-50%) rotate(-90deg);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ytc-you-toggle:hover {
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+}
+
+ytd-guide-collapsible-section-entry-renderer[data-ytc-open] .ytc-you-toggle {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+html[data-ytc-off~="you"] .ytc-you-toggle {
+  display: none;
+}

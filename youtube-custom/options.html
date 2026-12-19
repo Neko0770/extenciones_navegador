@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Custom — Opciones</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>YouTube Custom</h1>
+  <form id="options">
+    <fieldset>
+      <legend>Páginas</legend>
+      <label><input type="checkbox" name="shorts"> Quitar Shorts del menú y de Inicio</label>
+      <label><input type="checkbox" name="guide"> Quitar «Explorar» y «Más de YouTube» del menú</label>
+      <label><input type="checkbox" name="you"> Sección «Tú» plegada</label>
+      <label><input type="checkbox" name="chips"> Filtros de Inicio: solo Todo, Música, Mixes, Podcasts, Videojuegos, En directo y Shorts</label>
+      <label><input type="checkbox" name="channelVideos"> Abrir los canales en la pestaña Vídeos</label>
+      <label><input type="checkbox" name="dark"> Forzar el modo oscuro</label>
+    </fieldset>
+    <fieldset>
+      <legend>Idiomas</legend>
+      <label><input type="checkbox" name="titles"> Títulos en su idioma original</label>
+      <label><input type="checkbox" name="audio"> Audio en inglés (en español si el vídeo es en español)</label>
+      <label><input type="checkbox" name="captions"> Subtítulos en español (desactivados en vídeos en español)</label>
+      <label><input type="checkbox" name="menus"> Menús de audio y subtítulos solo con inglés, español y el original</label>
+    </fieldset>
+  </form>
+  <p id="status" role="status"></p>
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Notas rápidas a Obsidian</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="note" aria-selected="true">Nota</button>
+    <button type="button" role="tab" data-tab="task" aria-selected="false">Tarea</button>
+    <button type="button" role="tab" data-tab="todo" aria-selected="false">Pendientes</button>
+  </nav>
+
+  <form id="note" class="panel">
+    <label>Carpeta
+      <select name="folder" required></select>
+    </label>
+    <label>Subcarpeta (opcional)
+      <input name="subfolder" list="subfolders" autocomplete="off" placeholder="Déjalo vacío para la carpeta principal">
+      <datalist id="subfolders"></datalist>
+    </label>
+    <label>Título
+      <input name="title" required maxlength="120" autocomplete="off">
+    </label>
+    <label>Texto
+      <textarea name="body" rows="6"></textarea>
+    </label>
+    <label class="check"><input type="checkbox" name="link"> Añadir el enlace de esta página</label>
+    <button type="submit">Guardar nota</button>
+  </form>
+
+  <form id="task" class="panel" hidden>
+    <label>Tarea
+      <input name="text" required autocomplete="off">
+    </label>
+    <label>Fecha límite (opcional)
+      <input name="due" type="date">
+    </label>
+    <label>Lista
+      <select name="file"></select>
+    </label>
+    <button type="submit">Añadir tarea</button>
+  </form>
+
+  <section id="todo" class="panel" hidden>
+    <label>Lista
+      <select name="file" id="todo-file"></select>
+    </label>
+    <ul id="todo-list" class="todo-list"></ul>
+  </section>
+
+  <p id="status" role="status"></p>
+  <footer><a href="#" id="open-options">Ajustes</a></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

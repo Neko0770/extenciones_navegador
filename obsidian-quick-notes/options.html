@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Notas rápidas a Obsidian — Ajustes</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <h1>Notas rápidas a Obsidian</h1>
+  <form id="settings">
+    <fieldset>
+      <legend>Conexión con «Local REST API»</legend>
+      <label>API key
+        <input name="apiKey" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Conexión
+        <select name="protocol">
+          <option value="http">HTTP (puerto 27123, sin certificado)</option>
+          <option value="https">HTTPS (puerto 27124, con el certificado del plugin instalado)</option>
+        </select>
+      </label>
+      <label>Puerto
+        <input name="port" type="number" min="1" max="65535">
+      </label>
+      <button type="button" id="test">Probar conexión</button>
+    </fieldset>
+    <fieldset>
+      <legend>Acceso al baúl</legend>
+      <label>Carpetas donde se pueden crear notas (una por línea; incluye sus subcarpetas)
+        <textarea name="folders" rows="5" spellcheck="false"></textarea>
+      </label>
+      <label>Listas de tareas (una por línea: <code>ruta | sección | nombre</code>)
+        <textarea name="taskFiles" rows="4" spellcheck="false"></textarea>
+      </label>
+      <p class="hint">Fuera de estas carpetas y archivos la extensión no puede leer ni escribir nada.</p>
+    </fieldset>
+    <button type="submit">Guardar</button>
+  </form>
+  <p id="status" role="status"></p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

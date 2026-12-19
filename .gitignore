@@ -1,0 +1,23 @@
+# Dependencias y builds
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Herramientas
+.superpowers/
+.idea/
+.vscode/
+tasks/logs/
+
+# Roblox Stats todavía no forma parte de este repo
+docs/superpowers/specs/2026-11-14-roblox-stats-extension-design.md
+
+# Capturas sin revisar
+capturas/

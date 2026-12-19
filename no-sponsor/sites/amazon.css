@@ -1,0 +1,23 @@
+/* No Sponsor — Amazon. Solo CSS: se aplica antes de que se pinte la página y no ejecuta nada.
+   Selectores de la estructura conocida de Amazon; si cambia, se ajustan aquí. */
+
+/* Resultados de búsqueda patrocinados */
+div[data-component-type="s-search-result"].AdHolder,
+div[data-component-type="s-search-result"]:has(.puis-sponsored-label-text),
+div[data-component-type="s-search-result"]:has([data-component-type="sp-sponsored-result"]),
+/* Vídeos y banners de marcas patrocinadas entre los resultados */
+.s-result-item[data-component-type="sbv-video-single-product"],
+.s-result-item.AdHolder,
+[data-cel-widget^="multi-brand-creative"],
+[cel_widget_id^="adplacements"],
+/* Ficha de producto: carruseles y huecos de anuncios */
+[id^="sp_detail"],
+#sponsoredProducts2_feature_div,
+#ad-endcap-1_feature_div,
+#ad-display-center-1_feature_div,
+#dp-ads-center-promo_feature_div,
+#amsDetailRight_feature_div,
+[cel_widget_id^="sp_detail"],
+[data-cel-widget^="sp_detail"] {
+  display: none !important;
+}

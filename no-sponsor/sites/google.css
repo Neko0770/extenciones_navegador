@@ -1,0 +1,20 @@
+/* No Sponsor — Google. Solo CSS: se aplica antes de que se pinte la página y no ejecuta nada.
+   Comprobado en google.es (diciembre de 2026). */
+
+/* Bloque «Resultados patrocinados» completo (cabecera, anuncios y botón de ocultar) */
+div:has(> div[data-hb="tcu"]),
+/* Anuncios de texto, arriba y abajo */
+#tads,
+#tadsb,
+#bottomads,
+#atvcap,
+[data-text-ad],
+/* Carruseles de productos patrocinados (Shopping) */
+.cu-container,
+.commercial-unit-desktop-top,
+.commercial-unit-desktop-rhs,
+/* Bloques marcados como anuncio */
+div[aria-label="Anuncios"],
+div[aria-label="Ads"] {
+  display: none !important;
+}

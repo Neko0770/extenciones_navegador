@@ -1,0 +1,13 @@
+{
+  "name": "extensiones-navegadores",
+  "private": true,
+  "description": "Extensiones ligeras para navegadores Chromium (Vivaldi, Chrome, Edge, Brave, Opera).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
+  }
+}

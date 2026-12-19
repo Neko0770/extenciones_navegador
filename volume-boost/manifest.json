@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Volume Boost",
+  "version": "1.0.0",
+  "description": "Sube el volumen de la pestaña hasta x5 con un clic, sin distorsión.",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Volume Boost: activar x5",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Activar o quitar el x5"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

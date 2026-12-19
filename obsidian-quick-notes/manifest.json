@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Notas rápidas a Obsidian",
+  "version": "1.0.0",
+  "description": "Crea notas y tareas en tu baúl de Obsidian desde el navegador, solo en las carpetas que permitas.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "http://127.0.0.1:27123/*",
+    "https://127.0.0.1:27124/*"
+  ],
+  "action": {
+    "default_title": "Notas rápidas a Obsidian",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Abrir las notas rápidas"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
