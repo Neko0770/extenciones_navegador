@@ -5,7 +5,7 @@ Sin librerías ni frameworks, con los permisos justos y sin enviar datos a ning�
 
 | Extensión | Qué hace | Permisos |
 | --- | --- | --- |
-| [No Sponsor](no-sponsor/) | Oculta los resultados patrocinados de Google y Amazon | Solo esas webs, y solo CSS |
+| [No Sponsor](no-sponsor/) | Oculta los resultados patrocinados de Google, Startpage y Amazon | Solo esas webs, y solo CSS |
 | [Volume Boost](volume-boost/) | Sube el volumen de la pestaña hasta x5 sin distorsión | Ninguna web hasta que pulsas el botón |
 | [YouTube Custom](youtube-custom/) | YouTube más limpio: sin Shorts en Inicio, títulos originales, idiomas a tu gusto | youtube.com |
 | [Notas rápidas a Obsidian](obsidian-quick-notes/) | Notas y tareas en tu baúl de Obsidian, solo en las carpetas permitidas | Obsidian en tu propio equipo |

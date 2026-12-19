@@ -6,8 +6,8 @@ YouTube más limpio y con los idiomas a tu gusto. Todo se puede desactivar desde
 ## Qué cambia
 **Páginas**
 - Quita **Shorts** del menú lateral y de la página de Inicio. En la búsqueda se quedan (filtro Shorts incluido).
-- Menú lateral sin **Explorar** ni **Más de YouTube**. La sección **Tú** sale plegada; se abre con la flecha
-  y recuerda cómo la dejaste.
+- Menú lateral sin **Explorar**, **Más de YouTube**, **Historial de denuncias** ni el pie de enlaces y copyright.
+- La sección **Tú** sale plegada; se abre con el botón **Mostrar** que hay junto a su título y recuerda cómo la dejaste.
 - Filtros de Inicio: solo **Todo, Música, Mixes, Podcasts, Videojuegos, En directo y Shorts** (los que YouTube ofrezca).
 - Los canales se abren directamente en la pestaña **Vídeos**.
 - Modo oscuro forzado.

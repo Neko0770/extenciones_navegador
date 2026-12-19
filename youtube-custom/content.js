@@ -162,23 +162,41 @@
       if (!header || header.querySelector('.ytc-you-toggle')) return
       const open = readYouOpen()
       section.toggleAttribute('data-ytc-open', open)
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.className = 'ytc-you-toggle'
-      button.textContent = '▾'
-      button.title = 'Mostrar u ocultar'
-      button.setAttribute('aria-expanded', String(open))
+      const button = createYouButton()
+      const label = button.lastChild
+      const render = isOpen => {
+        label.textContent = isOpen ? 'Ocultar' : 'Mostrar'
+        button.setAttribute('aria-expanded', String(isOpen))
+        button.setAttribute('aria-label', `${isOpen ? 'Ocultar' : 'Mostrar'} la sección «Tú»`)
+      }
+      render(open)
       button.addEventListener('click', event => {
         event.preventDefault()
         event.stopPropagation()
         const next = !section.hasAttribute('data-ytc-open')
         section.toggleAttribute('data-ytc-open', next)
-        button.setAttribute('aria-expanded', String(next))
+        render(next)
         writeYouOpen(next)
       })
       header.append(button)
     }
     attach()
+  }
+
+  // Se crea con nodos (sin innerHTML) porque YouTube exige Trusted Types
+  function createYouButton () {
+    const ns = 'http://www.w3.org/2000/svg'
+    const icon = document.createElementNS(ns, 'svg')
+    icon.setAttribute('viewBox', '0 0 24 24')
+    icon.setAttribute('aria-hidden', 'true')
+    const path = document.createElementNS(ns, 'path')
+    path.setAttribute('d', 'M12 15.7 5.6 9.4l1.1-1.1 5.3 5.3 5.3-5.3 1.1 1.1z')
+    icon.append(path)
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'ytc-you-toggle'
+    button.append(icon, document.createElement('span'))
+    return button
   }
 
   function readYouOpen () {

@@ -1,0 +1,9 @@
+/* No Sponsor — Startpage. Solo CSS: se aplica antes de que se pinte la página y no ejecuta nada.
+   Startpage pone los anuncios (de Google) en dos contenedores, arriba y abajo de los resultados.
+   Comprobado en startpage.com (diciembre de 2026). */
+
+#gcsa-top,
+#gcsa-bottom,
+.gcsa-container {
+  display: none !important;
+}

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "No Sponsor",
-  "version": "1.0.0",
-  "description": "Oculta los resultados patrocinados de Google y Amazon.",
+  "version": "1.1.0",
+  "description": "Oculta los resultados patrocinados de Google, Startpage y Amazon.",
   "content_scripts": [
     {
       "matches": [
@@ -10,6 +10,14 @@
         "https://www.google.es/search*"
       ],
       "css": ["sites/google.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.startpage.com/sp/search*",
+        "https://*.startpage.com/do/*"
+      ],
+      "css": ["sites/startpage.css"],
       "run_at": "document_start"
     },
     {

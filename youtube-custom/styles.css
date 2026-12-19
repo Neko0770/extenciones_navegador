@@ -13,6 +13,10 @@ html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/channe
 html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/gaming"]),
 html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="https://music.youtube.com"]),
 html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="https://www.youtubekids.com"]),
+/* Menú lateral: «Historial de denuncias» (y su sección si no tiene nada más) y el pie con enlaces y copyright */
+html:not([data-ytc-off~="guide"]) ytd-guide-entry-renderer:has(> a[href="/reporthistory"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/reporthistory"]):not(:has(ytd-guide-entry-renderer + ytd-guide-entry-renderer)),
+html:not([data-ytc-off~="guide"]) ytd-guide-renderer #footer,
 /* Filtros de Inicio que no están en la lista (los marca content.js) */
 html:not([data-ytc-off~="chips"]) yt-chip-cloud-chip-renderer[data-ytc-hidden],
 /* Menús del reproductor: idiomas que no son inglés, español ni el original (los marca main.js) */
@@ -25,7 +29,7 @@ html:not([data-ytc-off~="menus"]) .ytp-settings-menu[data-ytc-trimmed] .ytp-pane
   height: auto !important;
 }
 
-/* Sección «Tú» plegada: se ve la cabecera y se abre con la flecha */
+/* Sección «Tú» plegada: se ve la cabecera y se abre con el botón «Mostrar» */
 html:not([data-ytc-off~="you"]) ytd-guide-collapsible-section-entry-renderer:has(#header a[href="/feed/you"]):not([data-ytc-open]) > #section-items-wrapper {
   display: none !important;
 }
@@ -37,26 +41,53 @@ html:not([data-ytc-off~="you"]) ytd-guide-collapsible-section-entry-renderer:has
 .ytc-you-toggle {
   position: absolute;
   top: 50%;
-  right: 8px;
-  width: 28px;
-  height: 28px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px 0 6px;
   border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--yt-spec-text-secondary, #aaa);
-  font-size: 16px;
-  line-height: 28px;
+  border-radius: 16px;
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font: 500 1.4rem/2rem Roboto, Arial, sans-serif;
   cursor: pointer;
-  transform: translateY(-50%) rotate(-90deg);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transform: translateY(-50%);
+  transition: background-color 0.15s ease;
 }
 
 .ytc-you-toggle:hover {
-  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  background: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.2));
 }
 
-ytd-guide-collapsible-section-entry-renderer[data-ytc-open] .ytc-you-toggle {
-  transform: translateY(-50%) rotate(0deg);
+.ytc-you-toggle:active {
+  background: var(--yt-spec-touch-response, rgba(255, 255, 255, 0.3));
+}
+
+.ytc-you-toggle:focus-visible {
+  outline: 2px solid var(--yt-spec-call-to-action, #3ea6ff);
+  outline-offset: 2px;
+}
+
+.ytc-you-toggle svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+ytd-guide-collapsible-section-entry-renderer[data-ytc-open] .ytc-you-toggle svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytc-you-toggle,
+  .ytc-you-toggle svg {
+    transition: none;
+  }
 }
 
 html[data-ytc-off~="you"] .ytc-you-toggle {
