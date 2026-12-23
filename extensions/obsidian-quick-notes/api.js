@@ -2,17 +2,22 @@
 // Cada operación pasa antes por la política de acceso (policy.js).
 import { canAccess, noteFileName, normalizePath } from './policy.js'
 
+// Los errores llevan un código: la interfaz lo traduce con _locales (params rellena sus huecos)
 export class AccessDeniedError extends Error {
   constructor (path) {
-    super(`La extensión no tiene permiso para «${path}»`)
+    super('errAccessDenied')
     this.name = 'AccessDeniedError'
+    this.code = 'errAccessDenied'
+    this.params = [path]
   }
 }
 
 export class ObsidianError extends Error {
-  constructor (message, status) {
-    super(message)
+  constructor (code, status) {
+    super(code)
     this.name = 'ObsidianError'
+    this.code = code
+    this.params = []
     this.status = status
   }
 }
@@ -33,9 +38,9 @@ export function createClient ({ baseUrl, apiKey, policy, fetchImpl = globalThis.
         headers: { Authorization: `Bearer ${apiKey}`, ...headers }
       })
     } catch {
-      throw new ObsidianError('No se puede conectar con Obsidian. ¿Está abierto y con Local REST API activado?', 0)
+      throw new ObsidianError('errConnect', 0)
     }
-    if (response.status === 401 || response.status === 403) throw new ObsidianError('La API key no es correcta', response.status)
+    if (response.status === 401 || response.status === 403) throw new ObsidianError('errApiKey', response.status)
     return response
   }
 
@@ -53,7 +58,7 @@ export function createClient ({ baseUrl, apiKey, policy, fetchImpl = globalThis.
     async listFolders (folder) {
       const response = await call('list', folder, { dir: true, headers: { Accept: 'application/json' } })
       if (response.status === 404) return []
-      if (!response.ok) throw new ObsidianError('No se pudo leer la carpeta', response.status)
+      if (!response.ok) throw new ObsidianError('errReadFolder', response.status)
       const data = await response.json()
       return (Array.isArray(data.files) ? data.files : [])
         .filter(name => typeof name === 'string' && name.endsWith('/') && !name.startsWith('.'))
@@ -62,7 +67,7 @@ export function createClient ({ baseUrl, apiKey, policy, fetchImpl = globalThis.
 
     async readFile (path) {
       const response = await call('read', path, { headers: { Accept: 'text/markdown' } })
-      if (!response.ok) throw new ObsidianError('No se pudo leer el archivo', response.status)
+      if (!response.ok) throw new ObsidianError('errReadFile', response.status)
       return { text: await response.text(), etag: response.headers.get('ETag') }
     },
 
@@ -71,14 +76,14 @@ export function createClient ({ baseUrl, apiKey, policy, fetchImpl = globalThis.
       const headers = { 'Content-Type': 'text/markdown' }
       if (etag) headers['If-Match'] = etag
       const response = await call('write', path, { method: 'PUT', body: text, headers })
-      if (response.status === 412) throw new ObsidianError('El archivo cambió en Obsidian; vuelve a intentarlo', 412)
-      if (!response.ok) throw new ObsidianError('No se pudo guardar', response.status)
+      if (response.status === 412) throw new ObsidianError('errFileChanged', 412)
+      if (!response.ok) throw new ObsidianError('errSave', response.status)
     },
 
     // Crea la nota sin sobrescribir nunca: si existe, prueba «Título (2)», «Título (3)»…
     async createNote (folder, title, text) {
       const fileName = noteFileName(title)
-      if (!fileName) throw new ObsidianError('Ponle un título a la nota', 0)
+      if (!fileName) throw new ObsidianError('errNoTitle', 0)
       const base = fileName.replace(/\.md$/, '')
       for (let attempt = 1; attempt <= 20; attempt++) {
         const name = attempt === 1 ? fileName : `${base} (${attempt}).md`
@@ -89,9 +94,9 @@ export function createClient ({ baseUrl, apiKey, policy, fetchImpl = globalThis.
           headers: { 'Content-Type': 'text/markdown', 'If-None-Match': '*' }
         })
         if (response.ok) return path
-        if (response.status !== 412) throw new ObsidianError('No se pudo crear la nota', response.status)
+        if (response.status !== 412) throw new ObsidianError('errCreateNote', response.status)
       }
-      throw new ObsidianError('Ya hay demasiadas notas con ese título', 0)
+      throw new ObsidianError('errTooManyNotes', 0)
     }
   }
 }

@@ -61,7 +61,7 @@
     if (!started) return
     if (isOn('chips')) setupChips()
     else releaseChips()
-    if (isOn('you')) setupYouToggle()
+    if (isOn('you')) setupYouCollapse()
     if (isOn('titles')) setupTitles()
     else releaseTitles()
   }
@@ -145,58 +145,31 @@
   }
 
   // ---------- Sección «Tú» plegada ----------
+  // YouTube ya tiene su propia flecha para plegar «Tú» (como en «Suscripciones»), pero no recuerda
+  // cómo la dejas: al cargar se ajusta con esa misma flecha y se guarda lo que elijas.
   const YOU_KEY = 'ytc-you-open'
   let youTimer = 0
+  let youButton = null
 
-  function setupYouToggle () {
+  function setupYouCollapse () {
     clearTimeout(youTimer)
     let tries = 0
     const attach = () => {
       const section = [...document.querySelectorAll('ytd-guide-collapsible-section-entry-renderer')]
         .find(element => element.querySelector('#header a[href="/feed/you"]'))
-      if (!section) {
+      const button = section?.querySelector('#expander-collapser-button')
+      if (!button) {
         if (++tries < 20) youTimer = setTimeout(attach, 300)
         return
       }
-      const header = section.querySelector('#header')
-      if (!header || header.querySelector('.ytc-you-toggle')) return
-      const open = readYouOpen()
-      section.toggleAttribute('data-ytc-open', open)
-      const button = createYouButton()
-      const label = button.lastChild
-      const render = isOpen => {
-        label.textContent = isOpen ? 'Ocultar' : 'Mostrar'
-        button.setAttribute('aria-expanded', String(isOpen))
-        button.setAttribute('aria-label', `${isOpen ? 'Ocultar' : 'Mostrar'} la sección «Tú»`)
-      }
-      render(open)
-      button.addEventListener('click', event => {
-        event.preventDefault()
-        event.stopPropagation()
-        const next = !section.hasAttribute('data-ytc-open')
-        section.toggleAttribute('data-ytc-open', next)
-        render(next)
-        writeYouOpen(next)
-      })
-      header.append(button)
+      if (button === youButton) return
+      youButton = button
+      const isOpen = () => button.getAttribute('aria-expanded') === 'true'
+      if (isOpen() !== readYouOpen()) button.click()
+      // Lo que elijas con la flecha se guarda para la próxima vez
+      button.addEventListener('click', () => setTimeout(() => writeYouOpen(isOpen()), 0))
     }
     attach()
-  }
-
-  // Se crea con nodos (sin innerHTML) porque YouTube exige Trusted Types
-  function createYouButton () {
-    const ns = 'http://www.w3.org/2000/svg'
-    const icon = document.createElementNS(ns, 'svg')
-    icon.setAttribute('viewBox', '0 0 24 24')
-    icon.setAttribute('aria-hidden', 'true')
-    const path = document.createElementNS(ns, 'path')
-    path.setAttribute('d', 'M12 15.7 5.6 9.4l1.1-1.1 5.3 5.3 5.3-5.3 1.1 1.1z')
-    icon.append(path)
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'ytc-you-toggle'
-    button.append(icon, document.createElement('span'))
-    return button
   }
 
   function readYouOpen () {

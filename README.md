@@ -8,9 +8,9 @@ No libraries or frameworks, only the permissions they need, and no data sent to 
 | [No Sponsor](extensions/no-sponsor/) | Hides sponsored results on Google, Startpage and Amazon | Only those sites, CSS only |
 | [Volume Boost](extensions/volume-boost/) | Boosts the tab's volume up to x5 without distortion | No site until you click its button |
 | [YouTube Custom](extensions/youtube-custom/) | A cleaner YouTube: no Shorts on Home, original titles, your preferred languages | youtube.com |
-| [Notas rápidas a Obsidian](extensions/obsidian-quick-notes/) | Quick notes and tasks in your Obsidian vault, only in the folders you allow | Obsidian on your own computer |
+| [Obsidian Quick Notes](extensions/obsidian-quick-notes/) | Quick notes and tasks in your Obsidian vault, only in the folders you allow | Obsidian on your own computer |
 
-The extensions' interface is in Spanish.
+The extensions' interface is in English and Spanish: they follow the browser's language (English for any other language).
 
 ## Install
 1. Download or clone the repo.

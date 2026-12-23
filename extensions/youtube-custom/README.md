@@ -7,8 +7,7 @@ A cleaner YouTube with the languages you want. Everything can be turned off from
 **Pages**
 - Removes **Shorts** from the sidebar and from the Home page. They stay in search (Shorts filter included).
 - Sidebar without **Explore**, **More from YouTube**, **Report history** or the footer with links and copyright.
-- The **You** section starts collapsed; it opens with the **Mostrar** (Show) button next to its title and
-  remembers how you left it.
+- The **You** section starts collapsed (YouTube's own arrow opens it, like Subscriptions) and remembers how you left it.
 - Home filters: only **All, Music, Mixes, Podcasts, Gaming, Live and Shorts** (the ones YouTube offers).
 - Channels open straight on the **Videos** tab.
 - Forced dark mode.
@@ -23,7 +22,7 @@ A cleaner YouTube with the languages you want. Everything can be turned off from
 - The **Audio track** and **Subtitles** menus only show English, Spanish and the original track.
 
 ## How it works (and why it's light)
-- Everything that can be done with CSS (Shorts, sidebar, You section) is applied before the page is painted.
+- Everything that can be done with CSS (Shorts, sidebar) is applied before the page is painted.
 - `content.js` (isolated world) only acts when you navigate inside YouTube and batches page changes
   before checking them.
 - Original titles are requested from `youtube.com/oembed` only for the videos that reach the screen,

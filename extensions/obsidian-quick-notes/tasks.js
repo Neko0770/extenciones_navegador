@@ -5,6 +5,13 @@ const TASK_LINE = /^\s*[-*] \[[ xX]\]/
 const OPEN_TASK = /^\s*[-*] \[ \] (.*)$/
 const HEADING = /^(#{1,6})\s+(.*?)\s*#*\s*$/
 
+// Error con código: la interfaz lo traduce con _locales
+function taskError (code) {
+  const error = new Error(code)
+  error.code = code
+  return error
+}
+
 export function todayISO (date = new Date()) {
   const pad = number => String(number).padStart(2, '0')
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
@@ -12,7 +19,7 @@ export function todayISO (date = new Date()) {
 
 export function formatTask (text, { created, due } = {}) {
   const clean = String(text ?? '').replace(/\s+/g, ' ').trim()
-  if (clean === '') throw new Error('La tarea está vacía')
+  if (clean === '') throw taskError('errEmptyTask')
   let line = `- [ ] ${clean}`
   if (created) line += ` ➕ ${created}`
   if (due) line += ` 📅 ${due}`
@@ -78,7 +85,7 @@ export function parseOpenTasks (doc) {
 export function completeTask (doc, index, expectedLine, date) {
   const { eol, lines } = splitLines(String(doc ?? ''))
   if (lines[index] !== expectedLine || !OPEN_TASK.test(expectedLine)) {
-    throw new Error('La tarea ha cambiado en Obsidian; vuelve a cargar la lista')
+    throw taskError('errTaskChanged')
   }
   lines[index] = `${expectedLine.replace(/\[ \]/, '[x]').trimEnd()} ✅ ${date}`
   return lines.join(eol)

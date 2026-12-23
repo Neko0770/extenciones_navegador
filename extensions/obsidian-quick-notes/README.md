@@ -1,14 +1,16 @@
-# Notas rápidas a Obsidian (Obsidian quick notes)
+# Obsidian Quick Notes
+
+*In Spanish: Notas rápidas a Obsidian.*
 
 Creates notes and tasks in your Obsidian vault from the browser, and marks open tasks as done.
 **It can only touch the folders and lists you allow.**
 
 ## What it does
-- **Note** (Nota): title, text and, if you want, the link of the page you're on. It's saved as
+- **Note**: title, text and, if you want, the link of the page you're on. It's saved as
   `Folder/Title.md`; if that file already exists, as `Title (2).md` (it never overwrites).
-- **Task** (Tarea): added at the end of the list in the Tasks plugin format:
+- **Task**: added at the end of the list in the Tasks plugin format:
   `- [ ] text ➕ 2026-12-19` (plus `📅 date` if you give it a due date).
-- **Open tasks** (Pendientes): lists the open tasks and, when you tick them, leaves them as `- [x] … ✅ date`.
+- **Open tasks**: lists the open tasks and, when you tick them, leaves them as `- [x] … ✅ date`.
 
 ## Vault access
 By default:
@@ -25,8 +27,8 @@ because the plugin's API key gives access to the whole vault.
    - **HTTP** (simplest): turn on the HTTP server in the plugin's settings (port 27123).
      It only listens on your own computer.
    - **HTTPS** (port 27124): install the plugin's certificate as trusted in Windows.
-3. Load the extension unpacked, open its **Settings** (Ajustes), paste the plugin's API key and click
-   **Test connection** (Probar conexión).
+3. Load the extension unpacked, open its **Settings**, paste the plugin's API key and click
+   **Test connection**.
 
 Obsidian has to be open for it to work.
 

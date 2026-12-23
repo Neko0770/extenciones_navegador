@@ -1,0 +1,50 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "extDescription": {
+    "message": "A cleaner YouTube: no Shorts on Home, a trimmed sidebar, original titles and your preferred languages."
+  },
+  "optionsTitle": {
+    "message": "YouTube Custom — Options"
+  },
+  "sectionPages": {
+    "message": "Pages"
+  },
+  "optShorts": {
+    "message": "Remove Shorts from the sidebar and from Home"
+  },
+  "optGuide": {
+    "message": "Remove “Explore”, “More from YouTube”, “Report history” and the footer links from the sidebar"
+  },
+  "optYou": {
+    "message": "“You” section collapsed"
+  },
+  "optChips": {
+    "message": "Home filters: only All, Music, Mixes, Podcasts, Gaming, Live and Shorts"
+  },
+  "optChannelVideos": {
+    "message": "Open channels on the Videos tab"
+  },
+  "optDark": {
+    "message": "Force dark mode"
+  },
+  "sectionLanguages": {
+    "message": "Languages"
+  },
+  "optTitles": {
+    "message": "Titles in their original language"
+  },
+  "optAudio": {
+    "message": "Audio in English (Spanish if the video is in Spanish)"
+  },
+  "optCaptions": {
+    "message": "Spanish subtitles (off on videos in Spanish)"
+  },
+  "optMenus": {
+    "message": "Audio and subtitle menus with only English, Spanish and the original"
+  },
+  "saved": {
+    "message": "Saved. It applies right away; some things, when you change video."
+  }
+}

@@ -3,6 +3,7 @@ import { createClient } from './api.js'
 import { baseUrl, loadSettings } from './settings.js'
 import { completeTask, formatTask, insertTask, parseOpenTasks, todayISO } from './tasks.js'
 
+const { t } = globalThis.__i18n
 const $ = selector => document.querySelector(selector)
 const status = $('#status')
 let client = null
@@ -11,6 +12,10 @@ let settings = null
 function say (message, kind = 'info') {
   status.textContent = message
   status.dataset.kind = kind
+}
+
+function errorText (error) {
+  return error?.code ? t(error.code, error.params) : error?.message || t('errUnknown')
 }
 
 function option (value, text) {
@@ -30,7 +35,7 @@ async function init () {
     tab.addEventListener('click', () => showTab(tab.dataset.tab))
   }
   if (!settings.apiKey) {
-    say('Falta la API key de Obsidian: ábrela en Ajustes.', 'error')
+    say(t('needApiKey'), 'error')
     for (const form of document.querySelectorAll('form')) form.inert = true
     return
   }
@@ -85,12 +90,12 @@ async function saveNote (event) {
     if (page) text += `${text ? '\n\n' : ''}[${page.title.replace(/[[\]]/g, '')}](${page.url.replace(/[()\s]/g, encodeURIComponent)})`
   }
   try {
-    say('Guardando…')
+    say(t('saving'))
     const path = await client.createNote(folder, String(data.get('title')), `${text}\n`)
     form.reset()
-    say(`Nota guardada en ${path}`, 'ok')
+    say(t('noteSaved', [path]), 'ok')
   } catch (error) {
-    say(error.message, 'error')
+    say(errorText(error), 'error')
   }
 }
 
@@ -102,13 +107,13 @@ async function saveTask (event) {
   if (!file) return
   try {
     const line = formatTask(String(data.get('text')), { created: todayISO(), due: String(data.get('due') || '') })
-    say('Añadiendo…')
+    say(t('adding'))
     const { text, etag } = await client.readFile(file.path)
     await client.writeFile(file.path, insertTask(text, line, file.heading), etag)
     form.reset()
-    say(`Tarea añadida a ${file.label}`, 'ok')
+    say(t('taskAdded', [file.label]), 'ok')
   } catch (error) {
-    say(error.message, 'error')
+    say(errorText(error), 'error')
   }
 }
 
@@ -118,13 +123,13 @@ async function loadTodo () {
   list.replaceChildren()
   if (!file) return
   try {
-    say('Cargando…')
+    say(t('loading'))
     const { text } = await client.readFile(file.path)
     const tasks = parseOpenTasks(text)
     for (const task of tasks) list.append(todoItem(file, task))
-    say(tasks.length === 0 ? 'No hay tareas pendientes 🎉' : '')
+    say(tasks.length === 0 ? t('noOpenTasks') : '')
   } catch (error) {
-    say(error.message, 'error')
+    say(errorText(error), 'error')
   }
 }
 
@@ -145,11 +150,11 @@ async function markDone (file, task, box) {
     const { text, etag } = await client.readFile(file.path)
     await client.writeFile(file.path, completeTask(text, task.index, task.line, todayISO()), etag)
     box.closest('li').classList.add('done')
-    say('Tarea marcada como hecha', 'ok')
+    say(t('taskDone'), 'ok')
   } catch (error) {
     box.checked = false
     box.disabled = false
-    say(error.message, 'error')
+    say(errorText(error), 'error')
   }
 }
 

@@ -59,3 +59,5 @@ funcionando en Vivaldi, con `.validar` y la CI en verde.
 - 2026-12-19: YouTube Custom quita también «Historial de denuncias» y el pie del menú; el desplegable de «Tú» pasa a ser un botón «Mostrar/Ocultar» visible junto al título.
 - 2026-12-19: No Sponsor 1.1.0 añade Startpage (el buscador de Angel). Ambient light: Angel vuelve a usar la original de la Chrome Web Store, así que la F4 queda aparcada.
 - 2026-12-19: las extensiones pasan a `extensions/<extensión>/` y los README se escriben en inglés (los textos de las extensiones siguen en español).
+- 2026-12-22: YouTube cambia su menú lateral (todo en una sección; «Explorar» y «Más de YouTube» juntos en «Más»; «Tú» con flecha propia). YouTube Custom 1.1.0: oculta «Más» sin vaciar el menú y pliega «Tú» con la flecha de YouTube (sin botón propio).
+- 2026-12-22: textos de las extensiones en inglés y español con `chrome.i18n` (`_locales/en` por defecto); `npm run check` revisa las claves.

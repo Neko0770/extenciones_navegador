@@ -1,31 +1,32 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>YouTube Custom — Opciones</title>
+  <title data-i18n="optionsTitle">YouTube Custom — Options</title>
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
   <h1>YouTube Custom</h1>
   <form id="options">
     <fieldset>
-      <legend>Páginas</legend>
-      <label><input type="checkbox" name="shorts"> Quitar Shorts del menú y de Inicio</label>
-      <label><input type="checkbox" name="guide"> Quitar del menú «Explorar», «Más de YouTube», «Historial de denuncias» y el pie de enlaces</label>
-      <label><input type="checkbox" name="you"> Sección «Tú» plegada</label>
-      <label><input type="checkbox" name="chips"> Filtros de Inicio: solo Todo, Música, Mixes, Podcasts, Videojuegos, En directo y Shorts</label>
-      <label><input type="checkbox" name="channelVideos"> Abrir los canales en la pestaña Vídeos</label>
-      <label><input type="checkbox" name="dark"> Forzar el modo oscuro</label>
+      <legend data-i18n="sectionPages">Pages</legend>
+      <label><input type="checkbox" name="shorts"> <span data-i18n="optShorts">Remove Shorts from the sidebar and from Home</span></label>
+      <label><input type="checkbox" name="guide"> <span data-i18n="optGuide">Remove “Explore”, “More from YouTube”, “Report history” and the footer links from the sidebar</span></label>
+      <label><input type="checkbox" name="you"> <span data-i18n="optYou">“You” section collapsed</span></label>
+      <label><input type="checkbox" name="chips"> <span data-i18n="optChips">Home filters: only All, Music, Mixes, Podcasts, Gaming, Live and Shorts</span></label>
+      <label><input type="checkbox" name="channelVideos"> <span data-i18n="optChannelVideos">Open channels on the Videos tab</span></label>
+      <label><input type="checkbox" name="dark"> <span data-i18n="optDark">Force dark mode</span></label>
     </fieldset>
     <fieldset>
-      <legend>Idiomas</legend>
-      <label><input type="checkbox" name="titles"> Títulos en su idioma original</label>
-      <label><input type="checkbox" name="audio"> Audio en inglés (en español si el vídeo es en español)</label>
-      <label><input type="checkbox" name="captions"> Subtítulos en español (desactivados en vídeos en español)</label>
-      <label><input type="checkbox" name="menus"> Menús de audio y subtítulos solo con inglés, español y el original</label>
+      <legend data-i18n="sectionLanguages">Languages</legend>
+      <label><input type="checkbox" name="titles"> <span data-i18n="optTitles">Titles in their original language</span></label>
+      <label><input type="checkbox" name="audio"> <span data-i18n="optAudio">Audio in English (Spanish if the video is in Spanish)</span></label>
+      <label><input type="checkbox" name="captions"> <span data-i18n="optCaptions">Spanish subtitles (off on videos in Spanish)</span></label>
+      <label><input type="checkbox" name="menus"> <span data-i18n="optMenus">Audio and subtitle menus with only English, Spanish and the original</span></label>
     </fieldset>
   </form>
   <p id="status" role="status"></p>
+  <script src="i18n.js"></script>
   <script src="defaults.js"></script>
   <script src="options.js"></script>
 </body>

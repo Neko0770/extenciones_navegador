@@ -3,6 +3,7 @@ import { createClient } from './api.js'
 import { parsePolicy } from './policy.js'
 import { baseUrl, loadSettings, saveSettings } from './settings.js'
 
+const { t } = globalThis.__i18n
 const form = document.getElementById('settings')
 const status = document.getElementById('status')
 
@@ -45,21 +46,21 @@ form.addEventListener('submit', async event => {
   event.preventDefault()
   const settings = readForm()
   if (!Number.isInteger(settings.port) || settings.port < 1 || settings.port > 65535) {
-    say('El puerto no es válido', 'error')
+    say(t('invalidPort'), 'error')
     return
   }
   await saveSettings(settings)
-  say('Guardado', 'ok')
+  say(t('saved'), 'ok')
   init()
 })
 
 document.getElementById('test').addEventListener('click', async () => {
   const settings = readForm()
-  say('Probando…')
+  say(t('testing'))
   const result = await createClient({ baseUrl: baseUrl(settings), apiKey: settings.apiKey, policy: settings.policy }).ping()
-  if (result.ok && result.authenticated) say('Conectado con Obsidian', 'ok')
-  else if (result.ok) say('Obsidian responde, pero la API key no es correcta', 'error')
-  else say('No responde. Abre Obsidian y revisa que «Local REST API» esté activado (y el servidor HTTP si usas HTTP).', 'error')
+  if (result.ok && result.authenticated) say(t('connected'), 'ok')
+  else if (result.ok) say(t('wrongKey'), 'error')
+  else say(t('noAnswer'), 'error')
 })
 
 init()

@@ -20,6 +20,7 @@ describe('cliente de Local REST API', () => {
   it('rechaza rutas fuera de la política sin llegar a hacer la petición', async () => {
     const fake = fakeFetch(() => ({}))
     await assert.rejects(client(fake.impl).readFile('003-Proyectos/00-Proyectos.md'), AccessDeniedError)
+    await assert.rejects(client(fake.impl).readFile('003-Proyectos/00-Proyectos.md'), { code: 'errAccessDenied' })
     await assert.rejects(client(fake.impl).createNote('002-Tareas', 'x', 'y'), AccessDeniedError)
     assert.equal(fake.calls.length, 0)
   })
@@ -44,6 +45,6 @@ describe('cliente de Local REST API', () => {
   })
   it('avisa si la API key no vale', async () => {
     const fake = fakeFetch(() => ({ status: 401 }))
-    await assert.rejects(client(fake.impl).readFile('002-Tareas/00-Tareas.md'), /API key/)
+    await assert.rejects(client(fake.impl).readFile('002-Tareas/00-Tareas.md'), { code: 'errApiKey', status: 401 })
   })
 })

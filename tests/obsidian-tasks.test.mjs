@@ -25,7 +25,7 @@ describe('formato', () => {
   it('tarea con fecha de creación y límite', () => {
     assert.equal(formatTask('  Comprar   pan ', { created: '2026-12-19', due: '2026-12-24' }), '- [ ] Comprar pan ➕ 2026-12-19 📅 2026-12-24')
     assert.equal(formatTask('Algo', { created: '2026-12-19' }), '- [ ] Algo ➕ 2026-12-19')
-    assert.throws(() => formatTask('   '))
+    assert.throws(() => formatTask('   '), { code: 'errEmptyTask' })
   })
 })
 
@@ -70,6 +70,6 @@ describe('pendientes', () => {
   it('no marca nada si la línea cambió mientras tanto', () => {
     const [first] = parseOpenTasks(TAREAS)
     const changed = TAREAS.replace('Primera', 'Editada')
-    assert.throws(() => completeTask(changed, first.index, first.line, '2026-12-20'))
+    assert.throws(() => completeTask(changed, first.index, first.line, '2026-12-20'), { code: 'errTaskChanged' })
   })
 })

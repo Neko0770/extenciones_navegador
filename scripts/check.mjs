@@ -23,6 +23,51 @@ function walk (dir) {
   return files
 }
 
+// Textos traducidos: _locales/en (el de reserva) y _locales/es con las mismas claves,
+// y que exista cada clave que se usa (manifest, data-i18n en HTML, t()/getMessage() y códigos err… en JS)
+const LOCALES = ['en', 'es']
+
+function readMessages (extension, locale) {
+  const file = join(EXTENSIONS_DIR, extension, '_locales', locale, 'messages.json')
+  if (!existsSync(file)) {
+    problems.push(`${extension}: falta _locales/${locale}/messages.json`)
+    return null
+  }
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'))
+  } catch (error) {
+    problems.push(`${extension}: _locales/${locale}/messages.json no es JSON válido (${error.message})`)
+    return null
+  }
+}
+
+function checkLocales (extension, manifest) {
+  const usesMessages = JSON.stringify(manifest).includes('__MSG_')
+  if (!manifest.default_locale) {
+    if (usesMessages) problems.push(`${extension}: usa __MSG_ sin default_locale`)
+    return
+  }
+  if (manifest.default_locale !== 'en') problems.push(`${extension}: default_locale debe ser "en"`)
+  const catalogs = LOCALES.map(locale => [locale, readMessages(extension, locale)])
+  if (catalogs.some(([, messages]) => !messages)) return
+  const [[, base], ...others] = catalogs
+  const keys = Object.keys(base).sort().join(',')
+  for (const [locale, messages] of others) {
+    if (Object.keys(messages).sort().join(',') !== keys) problems.push(`${extension}: _locales/${locale} no tiene las mismas claves que _locales/en`)
+  }
+  const used = new Set([...JSON.stringify(manifest).matchAll(/__MSG_(\w+)__/g)].map(match => match[1]))
+  for (const file of walk(join(EXTENSIONS_DIR, extension))) {
+    if (!['.js', '.html'].includes(extname(file))) continue
+    const text = readFileSync(file, 'utf8')
+    for (const match of text.matchAll(/data-i18n(?:-placeholder)?="(\w+)"/g)) used.add(match[1])
+    for (const match of text.matchAll(/\b(?:t|getMessage)\('(\w+)'/g)) used.add(match[1])
+    for (const match of text.matchAll(/'(err[A-Z]\w*)'/g)) used.add(match[1])
+  }
+  for (const key of used) {
+    if (!(key in base)) problems.push(`${extension}: falta el texto "${key}" en _locales`)
+  }
+}
+
 function expectFile (extension, file, from) {
   if (!existsSync(join(EXTENSIONS_DIR, extension, file))) problems.push(`${extension}: falta ${file} (lo usa ${from})`)
 }
@@ -60,6 +105,7 @@ for (const extension of extensions) {
     for (const match of html.matchAll(/(?:src|href)="([^"#:]+)"/g)) referenced.push([match[1], page])
   }
   for (const [file, from] of referenced) expectFile(extension, file, from)
+  checkLocales(extension, manifest)
 }
 
 // ---------- JavaScript que compila ----------

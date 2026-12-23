@@ -1,57 +1,58 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Notas rápidas a Obsidian</title>
+  <title data-i18n="extName">Obsidian Quick Notes</title>
   <link rel="stylesheet" href="ui.css">
 </head>
 <body class="popup">
   <nav class="tabs" role="tablist">
-    <button type="button" role="tab" data-tab="note" aria-selected="true">Nota</button>
-    <button type="button" role="tab" data-tab="task" aria-selected="false">Tarea</button>
-    <button type="button" role="tab" data-tab="todo" aria-selected="false">Pendientes</button>
+    <button type="button" role="tab" data-tab="note" aria-selected="true" data-i18n="tabNote">Note</button>
+    <button type="button" role="tab" data-tab="task" aria-selected="false" data-i18n="tabTask">Task</button>
+    <button type="button" role="tab" data-tab="todo" aria-selected="false" data-i18n="tabTodo">Open tasks</button>
   </nav>
 
   <form id="note" class="panel">
-    <label>Carpeta
+    <label><span data-i18n="fieldFolder">Folder</span>
       <select name="folder" required></select>
     </label>
-    <label>Subcarpeta (opcional)
-      <input name="subfolder" list="subfolders" autocomplete="off" placeholder="Déjalo vacío para la carpeta principal">
+    <label><span data-i18n="fieldSubfolder">Subfolder (optional)</span>
+      <input name="subfolder" list="subfolders" autocomplete="off" data-i18n-placeholder="subfolderPlaceholder">
       <datalist id="subfolders"></datalist>
     </label>
-    <label>Título
+    <label><span data-i18n="fieldTitle">Title</span>
       <input name="title" required maxlength="120" autocomplete="off">
     </label>
-    <label>Texto
+    <label><span data-i18n="fieldText">Text</span>
       <textarea name="body" rows="6"></textarea>
     </label>
-    <label class="check"><input type="checkbox" name="link"> Añadir el enlace de esta página</label>
-    <button type="submit">Guardar nota</button>
+    <label class="check"><input type="checkbox" name="link"> <span data-i18n="fieldLink">Add this page's link</span></label>
+    <button type="submit" data-i18n="saveNote">Save note</button>
   </form>
 
   <form id="task" class="panel" hidden>
-    <label>Tarea
+    <label><span data-i18n="fieldTask">Task</span>
       <input name="text" required autocomplete="off">
     </label>
-    <label>Fecha límite (opcional)
+    <label><span data-i18n="fieldDue">Due date (optional)</span>
       <input name="due" type="date">
     </label>
-    <label>Lista
+    <label><span data-i18n="fieldList">List</span>
       <select name="file"></select>
     </label>
-    <button type="submit">Añadir tarea</button>
+    <button type="submit" data-i18n="addTask">Add task</button>
   </form>
 
   <section id="todo" class="panel" hidden>
-    <label>Lista
+    <label><span data-i18n="fieldList">List</span>
       <select name="file" id="todo-file"></select>
     </label>
     <ul id="todo-list" class="todo-list"></ul>
   </section>
 
   <p id="status" role="status"></p>
-  <footer><a href="#" id="open-options">Ajustes</a></footer>
+  <footer><a href="#" id="open-options" data-i18n="settingsLink">Settings</a></footer>
+  <script src="i18n.js"></script>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

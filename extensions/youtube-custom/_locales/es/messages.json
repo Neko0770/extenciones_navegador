@@ -1,0 +1,50 @@
+{
+  "lang": {
+    "message": "es"
+  },
+  "extDescription": {
+    "message": "YouTube más limpio: sin Shorts en Inicio, menú lateral recortado, títulos originales e idiomas a tu gusto."
+  },
+  "optionsTitle": {
+    "message": "YouTube Custom — Opciones"
+  },
+  "sectionPages": {
+    "message": "Páginas"
+  },
+  "optShorts": {
+    "message": "Quitar Shorts del menú y de Inicio"
+  },
+  "optGuide": {
+    "message": "Quitar del menú «Explorar», «Más de YouTube», «Historial de denuncias» y el pie de enlaces"
+  },
+  "optYou": {
+    "message": "Sección «Tú» plegada"
+  },
+  "optChips": {
+    "message": "Filtros de Inicio: solo Todo, Música, Mixes, Podcasts, Videojuegos, En directo y Shorts"
+  },
+  "optChannelVideos": {
+    "message": "Abrir los canales en la pestaña Vídeos"
+  },
+  "optDark": {
+    "message": "Forzar el modo oscuro"
+  },
+  "sectionLanguages": {
+    "message": "Idiomas"
+  },
+  "optTitles": {
+    "message": "Títulos en su idioma original"
+  },
+  "optAudio": {
+    "message": "Audio en inglés (en español si el vídeo es en español)"
+  },
+  "optCaptions": {
+    "message": "Subtítulos en español (desactivados en vídeos en español)"
+  },
+  "optMenus": {
+    "message": "Menús de audio y subtítulos solo con inglés, español y el original"
+  },
+  "saved": {
+    "message": "Guardado. Se aplica al momento; algunas cosas, al cambiar de vídeo."
+  }
+}

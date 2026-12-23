@@ -7,15 +7,20 @@ html:not([data-ytc-off~="shorts"]) ytd-mini-guide-entry-renderer:has(a[href^="/s
 /* Shorts: estantes de la página de Inicio (en la búsqueda se quedan) */
 html:not([data-ytc-off~="shorts"]) ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
 html:not([data-ytc-off~="shorts"]) ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer,
-/* Menú lateral: secciones «Explorar» y «Más de YouTube» (se reconocen por sus enlaces, no por el idioma) */
-html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="/feed/storefront"]),
-html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
-html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/gaming"]),
-html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="https://music.youtube.com"]),
-html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href^="https://www.youtubekids.com"]),
+/* Menú lateral: «Explorar» y «Más de YouTube» (se reconocen por sus enlaces, no por el idioma).
+   Diseño de finales de 2026: van juntos en el desplegable «Más».
+   Diseño anterior: cada uno en su sección. Ahí se exige que la sección no tenga «Inicio», porque en el
+   diseño nuevo todo el menú es una sola sección y se quedaría vacío. */
+html:not([data-ytc-off~="guide"]) ytd-guide-collapsible-section-entry-renderer:has(a[href^="https://music.youtube.com"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-collapsible-section-entry-renderer:has(a[href^="/feed/storefront"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href^="/feed/storefront"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href="/gaming"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href^="https://music.youtube.com"]),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href^="https://www.youtubekids.com"]),
 /* Menú lateral: «Historial de denuncias» (y su sección si no tiene nada más) y el pie con enlaces y copyright */
 html:not([data-ytc-off~="guide"]) ytd-guide-entry-renderer:has(> a[href="/reporthistory"]),
-html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:has(a[href="/reporthistory"]):not(:has(ytd-guide-entry-renderer + ytd-guide-entry-renderer)),
+html:not([data-ytc-off~="guide"]) ytd-guide-section-renderer:not(:has(a[href="/"])):has(a[href="/reporthistory"]):not(:has(ytd-guide-entry-renderer + ytd-guide-entry-renderer)),
 html:not([data-ytc-off~="guide"]) ytd-guide-renderer #footer,
 /* Filtros de Inicio que no están en la lista (los marca content.js) */
 html:not([data-ytc-off~="chips"]) yt-chip-cloud-chip-renderer[data-ytc-hidden],
@@ -27,69 +32,4 @@ html:not([data-ytc-off~="menus"]) .ytp-settings-menu .ytp-menuitem[data-ytc-hidd
 /* Al quitar entradas, la lista del menú del reproductor no estira las que quedan (main.js ajusta el resto) */
 html:not([data-ytc-off~="menus"]) .ytp-settings-menu[data-ytc-trimmed] .ytp-panel-menu {
   height: auto !important;
-}
-
-/* Sección «Tú» plegada: se ve la cabecera y se abre con el botón «Mostrar» */
-html:not([data-ytc-off~="you"]) ytd-guide-collapsible-section-entry-renderer:has(#header a[href="/feed/you"]):not([data-ytc-open]) > #section-items-wrapper {
-  display: none !important;
-}
-
-html:not([data-ytc-off~="you"]) ytd-guide-collapsible-section-entry-renderer:has(#header a[href="/feed/you"]) > #header {
-  position: relative;
-}
-
-.ytc-you-toggle {
-  position: absolute;
-  top: 50%;
-  right: 4px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 32px;
-  margin: 0;
-  padding: 0 12px 0 6px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
-  color: var(--yt-spec-text-primary, #f1f1f1);
-  font: 500 1.4rem/2rem Roboto, Arial, sans-serif;
-  cursor: pointer;
-  transform: translateY(-50%);
-  transition: background-color 0.15s ease;
-}
-
-.ytc-you-toggle:hover {
-  background: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.2));
-}
-
-.ytc-you-toggle:active {
-  background: var(--yt-spec-touch-response, rgba(255, 255, 255, 0.3));
-}
-
-.ytc-you-toggle:focus-visible {
-  outline: 2px solid var(--yt-spec-call-to-action, #3ea6ff);
-  outline-offset: 2px;
-}
-
-.ytc-you-toggle svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-  transition: transform 0.2s ease;
-}
-
-ytd-guide-collapsible-section-entry-renderer[data-ytc-open] .ytc-you-toggle svg {
-  transform: rotate(180deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ytc-you-toggle,
-  .ytc-you-toggle svg {
-    transition: none;
-  }
-}
-
-html[data-ytc-off~="you"] .ytc-you-toggle {
-  display: none;
 }

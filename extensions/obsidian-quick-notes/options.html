@@ -1,42 +1,43 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Notas rápidas a Obsidian — Ajustes</title>
+  <title data-i18n="optionsTitle">Obsidian Quick Notes — Settings</title>
   <link rel="stylesheet" href="ui.css">
 </head>
 <body class="options">
-  <h1>Notas rápidas a Obsidian</h1>
+  <h1 data-i18n="extName">Obsidian Quick Notes</h1>
   <form id="settings">
     <fieldset>
-      <legend>Conexión con «Local REST API»</legend>
-      <label>API key
+      <legend data-i18n="sectionConnection">Connection with “Local REST API”</legend>
+      <label><span data-i18n="fieldApiKey">API key</span>
         <input name="apiKey" type="password" autocomplete="off" spellcheck="false">
       </label>
-      <label>Conexión
+      <label><span data-i18n="fieldConnection">Connection</span>
         <select name="protocol">
-          <option value="http">HTTP (puerto 27123, sin certificado)</option>
-          <option value="https">HTTPS (puerto 27124, con el certificado del plugin instalado)</option>
+          <option value="http" data-i18n="protocolHttp">HTTP (port 27123, no certificate)</option>
+          <option value="https" data-i18n="protocolHttps">HTTPS (port 27124, with the plugin's certificate installed)</option>
         </select>
       </label>
-      <label>Puerto
+      <label><span data-i18n="fieldPort">Port</span>
         <input name="port" type="number" min="1" max="65535">
       </label>
-      <button type="button" id="test">Probar conexión</button>
+      <button type="button" id="test" data-i18n="testConnection">Test connection</button>
     </fieldset>
     <fieldset>
-      <legend>Acceso al baúl</legend>
-      <label>Carpetas donde se pueden crear notas (una por línea; incluye sus subcarpetas)
+      <legend data-i18n="sectionVault">Vault access</legend>
+      <label><span data-i18n="fieldFolders">Folders where notes can be created (one per line; includes their subfolders)</span>
         <textarea name="folders" rows="5" spellcheck="false"></textarea>
       </label>
-      <label>Listas de tareas (una por línea: <code>ruta | sección | nombre</code>)
+      <label><span><span data-i18n="fieldTaskFiles">Task lists, one per line:</span> <code data-i18n="taskFilesFormat">path | section | name</code></span>
         <textarea name="taskFiles" rows="4" spellcheck="false"></textarea>
       </label>
-      <p class="hint">Fuera de estas carpetas y archivos la extensión no puede leer ni escribir nada.</p>
+      <p class="hint" data-i18n="vaultHint">Outside these folders and files the extension can't read or write anything.</p>
     </fieldset>
-    <button type="submit">Guardar</button>
+    <button type="submit" data-i18n="save">Save</button>
   </form>
   <p id="status" role="status"></p>
+  <script src="i18n.js"></script>
   <script type="module" src="options.js"></script>
 </body>
 </html>

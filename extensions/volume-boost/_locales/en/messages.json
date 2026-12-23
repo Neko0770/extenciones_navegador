@@ -1,0 +1,33 @@
+{
+  "extDescription": {
+    "message": "Boosts the tab's volume up to x5 with one click, without distortion."
+  },
+  "actionTitle": {
+    "message": "Volume Boost: turn on x5"
+  },
+  "commandToggle": {
+    "message": "Turn x5 on or off"
+  },
+  "badgeOn": {
+    "message": "Volume Boost: x$LEVEL$ (click to turn it off)",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgePending": {
+    "message": "Volume Boost: click on the page to turn it on"
+  },
+  "badgeError": {
+    "message": "Volume Boost: it doesn't work on this page"
+  },
+  "badgeOff": {
+    "message": "Volume Boost: turn on x$LEVEL$",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      }
+    }
+  }
+}

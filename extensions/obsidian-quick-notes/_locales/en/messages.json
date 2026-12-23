@@ -1,0 +1,197 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "extName": {
+    "message": "Obsidian Quick Notes"
+  },
+  "extDescription": {
+    "message": "Create notes and tasks in your Obsidian vault from the browser, only in the folders you allow."
+  },
+  "commandOpen": {
+    "message": "Open quick notes"
+  },
+  "tabNote": {
+    "message": "Note"
+  },
+  "tabTask": {
+    "message": "Task"
+  },
+  "tabTodo": {
+    "message": "Open tasks"
+  },
+  "fieldFolder": {
+    "message": "Folder"
+  },
+  "fieldSubfolder": {
+    "message": "Subfolder (optional)"
+  },
+  "subfolderPlaceholder": {
+    "message": "Leave it empty for the main folder"
+  },
+  "fieldTitle": {
+    "message": "Title"
+  },
+  "fieldText": {
+    "message": "Text"
+  },
+  "fieldLink": {
+    "message": "Add this page's link"
+  },
+  "saveNote": {
+    "message": "Save note"
+  },
+  "fieldTask": {
+    "message": "Task"
+  },
+  "fieldDue": {
+    "message": "Due date (optional)"
+  },
+  "fieldList": {
+    "message": "List"
+  },
+  "addTask": {
+    "message": "Add task"
+  },
+  "settingsLink": {
+    "message": "Settings"
+  },
+  "needApiKey": {
+    "message": "The Obsidian API key is missing: add it in Settings."
+  },
+  "saving": {
+    "message": "Saving…"
+  },
+  "noteSaved": {
+    "message": "Note saved in $PATH$",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
+  },
+  "adding": {
+    "message": "Adding…"
+  },
+  "taskAdded": {
+    "message": "Task added to $LIST$",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "noOpenTasks": {
+    "message": "No open tasks 🎉"
+  },
+  "taskDone": {
+    "message": "Task marked as done"
+  },
+  "optionsTitle": {
+    "message": "Obsidian Quick Notes — Settings"
+  },
+  "sectionConnection": {
+    "message": "Connection with “Local REST API”"
+  },
+  "fieldApiKey": {
+    "message": "API key"
+  },
+  "fieldConnection": {
+    "message": "Connection"
+  },
+  "protocolHttp": {
+    "message": "HTTP (port 27123, no certificate)"
+  },
+  "protocolHttps": {
+    "message": "HTTPS (port 27124, with the plugin's certificate installed)"
+  },
+  "fieldPort": {
+    "message": "Port"
+  },
+  "testConnection": {
+    "message": "Test connection"
+  },
+  "sectionVault": {
+    "message": "Vault access"
+  },
+  "fieldFolders": {
+    "message": "Folders where notes can be created (one per line; includes their subfolders)"
+  },
+  "fieldTaskFiles": {
+    "message": "Task lists, one per line:"
+  },
+  "taskFilesFormat": {
+    "message": "path | section | name"
+  },
+  "vaultHint": {
+    "message": "Outside these folders and files the extension can't read or write anything."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "invalidPort": {
+    "message": "The port isn't valid"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "testing": {
+    "message": "Testing…"
+  },
+  "connected": {
+    "message": "Connected to Obsidian"
+  },
+  "wrongKey": {
+    "message": "Obsidian answers, but the API key is wrong"
+  },
+  "noAnswer": {
+    "message": "No answer. Open Obsidian and check that “Local REST API” is enabled (and its HTTP server if you use HTTP)."
+  },
+  "errAccessDenied": {
+    "message": "The extension has no permission for “$PATH$”",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
+  },
+  "errConnect": {
+    "message": "Can't connect to Obsidian. Is it open, with Local REST API enabled?"
+  },
+  "errApiKey": {
+    "message": "The API key is wrong"
+  },
+  "errReadFolder": {
+    "message": "Couldn't read the folder"
+  },
+  "errReadFile": {
+    "message": "Couldn't read the file"
+  },
+  "errFileChanged": {
+    "message": "The file changed in Obsidian; try again"
+  },
+  "errSave": {
+    "message": "Couldn't save"
+  },
+  "errNoTitle": {
+    "message": "Give the note a title"
+  },
+  "errCreateNote": {
+    "message": "Couldn't create the note"
+  },
+  "errTooManyNotes": {
+    "message": "There are already too many notes with that title"
+  },
+  "errEmptyTask": {
+    "message": "The task is empty"
+  },
+  "errTaskChanged": {
+    "message": "The task changed in Obsidian; reload the list"
+  },
+  "errUnknown": {
+    "message": "Something went wrong"
+  }
+}

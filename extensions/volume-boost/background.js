@@ -23,15 +23,17 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
   if (changeInfo.status === 'loading') showState(tabId, { state: 'off' })
 })
 
-const BADGES = {
-  on: { text: `x${LEVEL}`, color: '#1b8a5a', title: `Volume Boost: x${LEVEL} (pulsa para quitarlo)` },
-  pending: { text: '…', color: '#b7791f', title: 'Volume Boost: haz clic en la página para activarlo' },
-  error: { text: '!', color: '#c53030', title: 'Volume Boost: no funciona en esta página' },
-  off: { text: '', color: '#1b8a5a', title: `Volume Boost: activar x${LEVEL}` }
+// Los textos salen de _locales (inglés o español, según el idioma del navegador)
+function badgeFor (state) {
+  const level = [String(LEVEL)]
+  if (state === 'on') return { text: `x${LEVEL}`, color: '#1b8a5a', title: chrome.i18n.getMessage('badgeOn', level) }
+  if (state === 'pending') return { text: '…', color: '#b7791f', title: chrome.i18n.getMessage('badgePending') }
+  if (state === 'error') return { text: '!', color: '#c53030', title: chrome.i18n.getMessage('badgeError') }
+  return { text: '', color: '#1b8a5a', title: chrome.i18n.getMessage('badgeOff', level) }
 }
 
 async function showState (tabId, result) {
-  const badge = BADGES[result?.state] || BADGES.off
+  const badge = badgeFor(result?.state)
   try {
     await chrome.action.setBadgeBackgroundColor({ tabId, color: badge.color })
     await chrome.action.setBadgeText({ tabId, text: badge.text })

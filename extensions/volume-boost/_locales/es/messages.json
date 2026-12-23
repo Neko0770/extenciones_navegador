@@ -1,0 +1,33 @@
+{
+  "extDescription": {
+    "message": "Sube el volumen de la pestaña hasta x5 con un clic, sin distorsión."
+  },
+  "actionTitle": {
+    "message": "Volume Boost: activar x5"
+  },
+  "commandToggle": {
+    "message": "Activar o quitar el x5"
+  },
+  "badgeOn": {
+    "message": "Volume Boost: x$LEVEL$ (pulsa para quitarlo)",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgePending": {
+    "message": "Volume Boost: haz clic en la página para activarlo"
+  },
+  "badgeError": {
+    "message": "Volume Boost: no funciona en esta página"
+  },
+  "badgeOff": {
+    "message": "Volume Boost: activar x$LEVEL$",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      }
+    }
+  }
+}

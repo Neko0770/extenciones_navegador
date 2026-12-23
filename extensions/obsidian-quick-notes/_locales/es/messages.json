@@ -1,0 +1,197 @@
+{
+  "lang": {
+    "message": "es"
+  },
+  "extName": {
+    "message": "Notas rápidas a Obsidian"
+  },
+  "extDescription": {
+    "message": "Crea notas y tareas en tu baúl de Obsidian desde el navegador, solo en las carpetas que permitas."
+  },
+  "commandOpen": {
+    "message": "Abrir las notas rápidas"
+  },
+  "tabNote": {
+    "message": "Nota"
+  },
+  "tabTask": {
+    "message": "Tarea"
+  },
+  "tabTodo": {
+    "message": "Pendientes"
+  },
+  "fieldFolder": {
+    "message": "Carpeta"
+  },
+  "fieldSubfolder": {
+    "message": "Subcarpeta (opcional)"
+  },
+  "subfolderPlaceholder": {
+    "message": "Déjalo vacío para la carpeta principal"
+  },
+  "fieldTitle": {
+    "message": "Título"
+  },
+  "fieldText": {
+    "message": "Texto"
+  },
+  "fieldLink": {
+    "message": "Añadir el enlace de esta página"
+  },
+  "saveNote": {
+    "message": "Guardar nota"
+  },
+  "fieldTask": {
+    "message": "Tarea"
+  },
+  "fieldDue": {
+    "message": "Fecha límite (opcional)"
+  },
+  "fieldList": {
+    "message": "Lista"
+  },
+  "addTask": {
+    "message": "Añadir tarea"
+  },
+  "settingsLink": {
+    "message": "Ajustes"
+  },
+  "needApiKey": {
+    "message": "Falta la API key de Obsidian: ponla en Ajustes."
+  },
+  "saving": {
+    "message": "Guardando…"
+  },
+  "noteSaved": {
+    "message": "Nota guardada en $PATH$",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
+  },
+  "adding": {
+    "message": "Añadiendo…"
+  },
+  "taskAdded": {
+    "message": "Tarea añadida a $LIST$",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "noOpenTasks": {
+    "message": "No hay tareas pendientes 🎉"
+  },
+  "taskDone": {
+    "message": "Tarea marcada como hecha"
+  },
+  "optionsTitle": {
+    "message": "Notas rápidas a Obsidian — Ajustes"
+  },
+  "sectionConnection": {
+    "message": "Conexión con «Local REST API»"
+  },
+  "fieldApiKey": {
+    "message": "API key"
+  },
+  "fieldConnection": {
+    "message": "Conexión"
+  },
+  "protocolHttp": {
+    "message": "HTTP (puerto 27123, sin certificado)"
+  },
+  "protocolHttps": {
+    "message": "HTTPS (puerto 27124, con el certificado del plugin instalado)"
+  },
+  "fieldPort": {
+    "message": "Puerto"
+  },
+  "testConnection": {
+    "message": "Probar conexión"
+  },
+  "sectionVault": {
+    "message": "Acceso al baúl"
+  },
+  "fieldFolders": {
+    "message": "Carpetas donde se pueden crear notas (una por línea; incluye sus subcarpetas)"
+  },
+  "fieldTaskFiles": {
+    "message": "Listas de tareas, una por línea:"
+  },
+  "taskFilesFormat": {
+    "message": "ruta | sección | nombre"
+  },
+  "vaultHint": {
+    "message": "Fuera de estas carpetas y archivos la extensión no puede leer ni escribir nada."
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "invalidPort": {
+    "message": "El puerto no es válido"
+  },
+  "saved": {
+    "message": "Guardado"
+  },
+  "testing": {
+    "message": "Probando…"
+  },
+  "connected": {
+    "message": "Conectado con Obsidian"
+  },
+  "wrongKey": {
+    "message": "Obsidian responde, pero la API key no es correcta"
+  },
+  "noAnswer": {
+    "message": "No responde. Abre Obsidian y revisa que «Local REST API» esté activado (y el servidor HTTP si usas HTTP)."
+  },
+  "errAccessDenied": {
+    "message": "La extensión no tiene permiso para «$PATH$»",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
+  },
+  "errConnect": {
+    "message": "No se puede conectar con Obsidian. ¿Está abierto y con Local REST API activado?"
+  },
+  "errApiKey": {
+    "message": "La API key no es correcta"
+  },
+  "errReadFolder": {
+    "message": "No se pudo leer la carpeta"
+  },
+  "errReadFile": {
+    "message": "No se pudo leer el archivo"
+  },
+  "errFileChanged": {
+    "message": "El archivo cambió en Obsidian; vuelve a intentarlo"
+  },
+  "errSave": {
+    "message": "No se pudo guardar"
+  },
+  "errNoTitle": {
+    "message": "Ponle un título a la nota"
+  },
+  "errCreateNote": {
+    "message": "No se pudo crear la nota"
+  },
+  "errTooManyNotes": {
+    "message": "Ya hay demasiadas notas con ese título"
+  },
+  "errEmptyTask": {
+    "message": "La tarea está vacía"
+  },
+  "errTaskChanged": {
+    "message": "La tarea ha cambiado en Obsidian; vuelve a cargar la lista"
+  },
+  "errUnknown": {
+    "message": "Algo ha fallado"
+  }
+}
